@@ -1,0 +1,29 @@
+# Radware CWAAP Audit Log Collector: notes for developers and coding agents
+
+This repo is the source of the Splunk add-on **Radware CWAAP Audit Log Collector** (Splunkbase app 9741, version 1.0.0). It reads the Radware Cloud WAAP portal audit log from the Radware Cloud API and indexes it in Splunk.
+
+The sibling add-on **Radware CWAAP Event Collector** (Splunkbase app 7857) collects WAF and WebDDoS security events with the same design. Its source is at https://github.com/SeanGit95/Radware-CWAAP-Splunk-Event-Collector. Its 1.0.5 release fixed six data-loss bugs, and some of them also apply here (see `docs/known-issues.md`).
+
+## Read these first
+
+1. `docs/development.md`: the code, the checkpoint, the compatibility rules, build, tests, lab tests and the release checklist.
+2. `docs/radware-api.md`: what the Radware Cloud API really does, as tested against live accounts.
+3. `docs/known-issues.md`: known bugs and gaps in 1.0.0, and what the next release should fix.
+4. `package/README.txt`: the user documentation shipped inside the add-on.
+
+## Rules
+
+- This repo is public. Never commit API keys, account IDs, customer names, customer data or internal addresses. Keep test keys outside the repo.
+- Keep the compatibility contract in `docs/development.md` (app ID, input scheme, KV collection, checkpoint key and format, sourcetype, field aliases). Breaking it makes upgrades lose the checkpoint or index records twice.
+- Prove every behaviour before you ship it or write it in the docs: an offline test for the logic, and a run in a real Splunk against the real API for anything about the API. Note in the docs what was tested and what was only read from the code.
+- Keep the package pure Python. Platform binaries fail Splunk Cloud vetting, and the package must run on Linux and Windows Splunk.
+- The add-on runs on Python 3.9 (Splunk 9.3 to 10.x). Do not use newer syntax or libraries that need Python 3.10.
+- Run `python tests/test_audit_collector.py` before every commit. All checks must pass.
+
+## Quick commands
+
+```
+python tests/test_audit_collector.py          # offline tests, no network
+.venv\Scripts\python build.py                 # build, package and AppInspect (see README.md for the venv)
+.venv\Scripts\python build.py --skip-inspect  # faster build without AppInspect
+```

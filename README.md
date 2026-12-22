@@ -68,6 +68,10 @@ The tests use a mocked API and no network.
 python tests/test_audit_collector.py
 ```
 
+## For developers
+
+Start with [CLAUDE.md](CLAUDE.md). It points to the development guide, the tested API behaviour and the known issues in [docs/](docs/).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
