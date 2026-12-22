@@ -1,0 +1,5 @@
+# Keep LF on every platform so a Windows checkout builds the same package as Linux
+* text=auto eol=lf
+*.png binary
+# requirements.txt keeps CRLF, byte-identical to the 1.0.0 package
+package/lib/requirements.txt -text

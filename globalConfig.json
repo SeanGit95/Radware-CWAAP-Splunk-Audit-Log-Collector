@@ -1,0 +1,219 @@
+{
+    "meta": {
+        "name": "TA-radware-cwaap-audit-collector",
+        "restRoot": "TA_radware_cwaap_audit_collector",
+        "version": "1.0.0",
+        "displayName": "Radware CWAAP Audit Log Collector",
+        "schemaVersion": "0.0.10",
+        "supportedPythonVersion": [
+            "3.9",
+            "3.13"
+        ],
+        "supportedThemes": [
+            "light",
+            "dark"
+        ]
+    },
+    "pages": {
+        "configuration": {
+            "title": "Configuration",
+            "description": "Proxy and logging settings for the Radware CWAAP Audit Log Collector",
+            "tabs": [
+                {
+                    "type": "proxyTab",
+                    "proxy_type": true,
+                    "username": true,
+                    "password": true,
+                    "dns_resolution": true
+                },
+                {
+                    "type": "loggingTab"
+                }
+            ]
+        },
+        "inputs": {
+            "title": "Inputs",
+            "description": "Each input collects the portal Activity Log (audit log) of one Radware CWAAP account through the Radware Cloud API. For WAF and Web DDoS security events use CWAAP Log Exporter.",
+            "table": {
+                "actions": [
+                    "edit",
+                    "delete",
+                    "clone"
+                ],
+                "header": [
+                    {
+                        "label": "Name",
+                        "field": "name"
+                    },
+                    {
+                        "label": "Application Protection ID",
+                        "field": "account_id"
+                    },
+                    {
+                        "label": "Interval",
+                        "field": "interval"
+                    },
+                    {
+                        "label": "Index",
+                        "field": "index"
+                    },
+                    {
+                        "label": "Status",
+                        "field": "disabled"
+                    }
+                ],
+                "moreInfo": [
+                    {
+                        "label": "Name",
+                        "field": "name"
+                    },
+                    {
+                        "label": "Application Protection ID",
+                        "field": "account_id"
+                    },
+                    {
+                        "label": "Interval",
+                        "field": "interval"
+                    },
+                    {
+                        "label": "Index",
+                        "field": "index"
+                    },
+                    {
+                        "label": "Initial look-back (minutes)",
+                        "field": "initial_lookback_minutes"
+                    },
+                    {
+                        "label": "Maximum catch-up (minutes)",
+                        "field": "max_backfill_minutes"
+                    },
+                    {
+                        "label": "Status",
+                        "field": "disabled",
+                        "mapping": {
+                            "true": "Inactive",
+                            "false": "Active"
+                        }
+                    }
+                ]
+            },
+            "services": [
+                {
+                    "name": "cwaap_audit",
+                    "title": "Radware CWAAP audit log",
+                    "inputHelperModule": "cwaap_audit_helper",
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "field": "name",
+                            "help": "A unique name for the data input.",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Input Name must begin with a letter and consist exclusively of alphanumeric characters and underscores.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of input name should be between 1 and 100",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Application Protection ID",
+                            "field": "account_id",
+                            "help": "Cloud portal: Accounts > API Keys > Account ID Details > Application Protection ID (a UUID such as 12345678-abcd-4ef0-9876-0123456789ab). Sent as the 'context' header. The 24-character internal Account ID is not accepted by the API (HTTP 401).",
+                            "required": true,
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length must be between 1 and 200",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "API Key",
+                            "field": "api_key",
+                            "help": "API key created under Accounts > API Keys. Stored encrypted.",
+                            "required": true,
+                            "encrypted": true,
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length must be between 1 and 8192",
+                                    "minLength": 1,
+                                    "maxLength": 8192
+                                }
+                            ]
+                        },
+                        {
+                            "type": "interval",
+                            "label": "Interval",
+                            "field": "interval",
+                            "defaultValue": "300",
+                            "help": "Polling interval in seconds. 300 is recommended; the audit log is low volume.",
+                            "required": true,
+                            "options": {
+                                "range": [
+                                    60,
+                                    86400
+                                ]
+                            }
+                        },
+                        {
+                            "type": "index",
+                            "label": "Index",
+                            "field": "index",
+                            "defaultValue": "default"
+                        },
+                        {
+                            "type": "text",
+                            "label": "Initial look-back (minutes)",
+                            "field": "initial_lookback_minutes",
+                            "defaultValue": "1440",
+                            "help": "History collected on the FIRST run only; later runs resume from the checkpoint. 1440 = one day, 43200 = 30 days (for example at cut-over from the legacy Radware CWAF Event Collector). The API serves at most 100 days (144000). 0 = start from now.",
+                            "required": false,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Enter a whole number of minutes between 0 and 144000 (100 days).",
+                                    "pattern": "^\\d*$"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Maximum catch-up (minutes)",
+                            "field": "max_backfill_minutes",
+                            "defaultValue": "1440",
+                            "help": "After an outage the input catches up from its checkpoint, at most this far back (default 1440 = one day). The first run always covers the full initial look-back.",
+                            "required": false,
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Enter a whole number of minutes or leave empty.",
+                                    "pattern": "^\\d*$"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "dashboard": {
+            "panels": [
+                {
+                    "name": "default"
+                }
+            ]
+        }
+    }
+}
