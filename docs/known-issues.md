@@ -1,6 +1,6 @@
 # Known issues and open questions (after 1.1.0)
 
-Each item says how it was found and how it was tested. The sibling add-on 7857 had the same kind of bugs; they were reproduced live there and fixed in 7857 1.0.5. Its code is at https://github.com/SeanGit95/Radware-CWAAP-Splunk-Event-Collector (diff between tags `v1.0.4` and `v1.0.5`).
+Each item says how it was found and how it was tested. The sibling add-on 7857 had the same kind of bugs; they were reproduced live there and fixed in 7857 1.0.5. Its code is at https://github.com/rdwr-seanr/Radware-CWAAP-Splunk-Event-Collector (diff between tags `v1.0.4` and `v1.0.5`).
 
 ## Fixed in 1.1.0
 

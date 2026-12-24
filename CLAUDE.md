@@ -2,7 +2,7 @@
 
 This repo is the source of the Splunk add-on **Radware CWAAP Audit Log Collector** (Splunkbase app 9741, version 1.1.0). It reads the audit log of a Radware Cloud account from the Radware Cloud API and indexes it in Splunk. With a Unified Account ID it reads the complete portal audit log (`auditmessages` endpoint); with only an Application Protection ID it reads the Application Protection activity log, as 1.0.0 did.
 
-The sibling add-on **Radware CWAAP Event Collector** (Splunkbase app 7857) collects WAF and WebDDoS security events with the same design. Its source is at https://github.com/SeanGit95/Radware-CWAAP-Splunk-Event-Collector. Its 1.0.5 release fixed six data-loss bugs, and some of them also apply here (see `docs/known-issues.md`).
+The sibling add-on **Radware CWAAP Event Collector** (Splunkbase app 7857) collects WAF and WebDDoS security events with the same design. Its source is at https://github.com/rdwr-seanr/Radware-CWAAP-Splunk-Event-Collector. Its 1.0.5 release fixed six data-loss bugs, and some of them also apply here (see `docs/known-issues.md`).
 
 ## Read these first
 

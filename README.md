@@ -21,7 +21,7 @@ Every record of the Application Protection activity log is also in the portal au
 
 ## Install and configure
 
-1. Install the add-on from Splunkbase, or upload the package from the [Releases](https://github.com/SeanGit95/Radware-CWAAP-Splunk-Audit-Log-Collector/releases) page.
+1. Install the add-on from Splunkbase, or upload the package from the [Releases](https://github.com/rdwr-seanr/Radware-CWAAP-Splunk-Audit-Log-Collector/releases) page.
 2. In the add-on, open **Inputs** and create an input:
    - **Unified Account ID**: in the Cloud portal, Accounts > API Keys > Account ID Details (24 characters). With it the input collects the complete portal audit log.
    - **Application Protection ID**: leave empty. Enter it (a UUID, same place in the portal) only to collect the Application Protection activity log alone, without a Unified Account ID.
