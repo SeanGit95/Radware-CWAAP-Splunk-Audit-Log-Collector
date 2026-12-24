@@ -5,7 +5,7 @@
         "id": {
             "group": null,
             "name": "TA-radware-cwaap-audit-collector",
-            "version": "1.0.0"
+            "version": "1.1.0"
         },
         "author": [
             {
@@ -15,7 +15,7 @@
             }
         ],
         "releaseDate": null,
-        "description": "Collects the Radware Cloud WAAP portal Activity Log (audit / user-activity log) through the Radware Cloud API and indexes it as JSON events in Splunk. Audit-only: security events are delivered by CWAAP Log Exporter.",
+        "description": "Collects the Radware Cloud portal audit log (console logins and logouts, API key changes, and the configuration changes made in every service) through the Radware Cloud API and indexes it as JSON events in Splunk. Audit-only: security events are delivered by CWAAP Log Exporter.",
         "classification": {
             "intendedAudience": "IT Professionals",
             "categories": [

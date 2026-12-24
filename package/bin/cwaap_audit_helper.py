@@ -110,17 +110,22 @@ class SplunkHelper:
         return self._checkpointer
 
     def get_check_point(self, key: str):
+        """Value of the checkpoint, or None when it does not exist.
+
+        A failed read is raised, never returned as None: None means "first run" to the
+        collector, and a first run would index the look-back period a second time."""
         try:
             return self._cp().get(key)
         except Exception as exc:
-            self.logger.warning(f"checkpoint read failed for '{key}': {exc}")
-            return None
+            self._checkpointer = None                   # next call builds a new connection
+            raise core.CheckpointUnavailable(f"checkpoint read failed for '{key}': {exc}")
 
     def save_check_point(self, key: str, value) -> None:
         try:
             self._cp().update(key, value)
         except Exception as exc:
-            self.logger.error(f"checkpoint write failed for '{key}': {exc}")
+            self._checkpointer = None
+            raise core.CheckpointUnavailable(f"checkpoint write failed for '{key}': {exc}")
 
     # ---- HTTP with the add-on proxy settings --------------------------------
     def _proxy_settings(self) -> Optional[Dict[str, str]]:
